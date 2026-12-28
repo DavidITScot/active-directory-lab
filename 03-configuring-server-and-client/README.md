@@ -1,4 +1,4 @@
-<h1>Lab 03: Setting Up DNS and Joining a Client to the Domain</h1>
+<h1>Lab 03: Configuring Network Connectivity and Joining a Client to the Domain</h1>
 
 <h2>📋 Lab Overview</h2>
 
