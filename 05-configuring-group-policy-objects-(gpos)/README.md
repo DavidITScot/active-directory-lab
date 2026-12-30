@@ -69,7 +69,7 @@ This configuration prevents users within the Sales OU from accessing the Control
 
 <h2>Task 4: Applying Group Policy to the Windows 11 Client</h2>
 
-1. Logged into the Windows 11 client using the Sales department account <code>Emma Willson</code>.
+1. Logged into the Windows 11 client as administrator.
 2. Opened Command Prompt.
 3. Entered the following command to force a Group Policy update:
 
@@ -82,7 +82,7 @@ This configuration prevents users within the Sales OU from accessing the Control
 
 <h2>Task 5: Testing the Group Policy</h2>
 
-1. While logged in as <code>Emma Willson</code>, attempted to open the Control Panel.
+1. Logged in as <code>Emma Willson</code>, attempted to open the Control Panel.
 2. Windows displayed a restriction message, preventing access.
 3. Confirmed that the Group Policy restriction was working as expected.
 
