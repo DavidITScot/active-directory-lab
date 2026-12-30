@@ -1,46 +1,54 @@
 <h1>Lab 04: Managing Active Directory Users and Groups</h1>
 
+<h2>Support Ticket</h2>
+
+<h3>Subject</h3>
+
+Onboarding new employees and setting up departmental access.
+
+<h3>Request Description</h3>
+
+Banana Ltd is expanding its operations into the United Kingdom and requires new employees to be added to its Active Directory environment.
+
+The IT Manager has requested that user accounts are created for employees across several departments. Each employee needs to be placed in the correct Organisational Unit (OU) and assigned to their relevant departmental security group.
+
+<h3>Required Action</h3>
+
+Create the requested employee accounts, organise them into their respective departmental OUs and assign them to the appropriate security groups.
+
 <h2>📋 Lab Overview</h2>
 
-Banana is a company expanding its operations into the United Kingdom and requires its Active Directory environment to be configured to support its growing workforce.
+Banana Ltd is expanding its operations into the United Kingdom and requires its Active Directory environment to be organised to accommodate new employees.
 
-In this lab, I will organise the Active Directory environment by creating departmental Organisational Units (OUs), onboarding employees by creating user accounts and assigning them to the appropriate security groups. I will also verify user authentication and group membership to ensure access is managed correctly.
+In this lab, I will create departmental Organisational Units, set up user accounts for new employees and assign them to the appropriate security groups. I will then test the accounts using a Windows 11 client to confirm that users can log in successfully and have the correct group memberships.
 
 <h2>🎯 Lab Objectives</h2>
+
 <ul>
 <li>Create and organise departmental Organisational Units (OUs).</li>
-
 <li>Create Active Directory user accounts for new employees.</li>
-
-<li>Configure departmental security groups.</li>
-
+<li>Create departmental security groups.</li>
 <li>Assign users to their appropriate security groups.</li>
-
-<li>Apply appropriate password settings for new user accounts.</li>
-
-<li>Verify user authentication and security group membership.</li>
+<li>Configure password settings for new user accounts.</li>
+<li>Test domain authentication and verify security group membership.</li>
 </ul>
 
 <h2>🏢 Task 1: Creating Organisational Units (OUs)</h2>
 
-To organise the company's Active Directory environment, I first logged into the Windows Server using my administrator credentials.
-
-I opened <code>Server Manager</code>, navigated to <code>Tools</code> and selected <code>Active Directory Users and Computers</code>.
-
-I right-clicked the domain <code>AD-DSLab.com</code>, selected <code>New</code> followed by <code>Organisational Unit</code> and created an OU named <code>UK</code>.
-
-Within the UK OU, I created four departmental OUs to organise employees according to their respective departments:
+To organise the company's Active Directory environment, I first logged into Windows Server 2022 using my administrator account.
+1. Opened <code>Server Manager</code> and selected <code>Tools</code>.
+2. Opened <code>Active Directory Users and Computers</code>.
+3. Right-clicked the domain <code>AD-DSLab.com</code> and selected <code>New</code> followed by <code>Organisational Unit</code>.
+4. Created a parent OU named <code>UK</code>.
+5. Within the UK OU, created four departmental OUs:
 <ul>
 <li><code>IT</code></li>
-
 <li><code>HR</code></li>
-
 <li><code>Finance</code></li>
-
 <li><code>Sales</code></li>
 </ul>
 
-This structure provides a centralised way to manage employees and departmental resources within Active Directory.
+This provides a structured way of organising employees by department and makes it easier to manage users within Active Directory.
 
 <p align="center">
   <img src="images/4-2-OUs.png" width="500" alt="UK Organisational Unit and departmental OUs">
@@ -48,73 +56,73 @@ This structure provides a centralised way to manage employees and departmental r
 
 <h2>👤 Task 2: Creating Active Directory User Accounts</h2>
 
-With the departmental OUs created, I proceeded to onboard employees by creating individual Active Directory user accounts.
-
-I right-clicked the appropriate departmental OU, selected <code>New</code> followed by <code>User</code> and entered the employee's information.
-
-I assigned each employee a suitable username to use when logging into the domain.
+With the departmental OUs in place, I moved on to creating user accounts for the new employees.
+1. Right-clicked the relevant departmental OU.
+2. Selected <code>New</code> followed by <code>User</code>.
+3. Entered the employee's first name, last name and username.
+4. Selected <code>Next</code> and configured a temporary password.
+5. Selected <code>User must change password at next logon</code> to ensure employees set their own password when logging in for the first time.
+6. Selected <code>Finish</code> to create the account.
+The first account I created was <code>John Smith</code>, who was assigned to the IT departmental OU.
 
 <p align="center">
   <img src="images/4-3-john.png" width="500" alt="Creating the John Smith Active Directory user account">
 </p>
 
-When configuring the account password, I followed the company's password policy and selected <code>User must change password at next logon</code>. This ensures employees create their own password when logging in for the first time.
-
-The first account created was <code>John Smith</code>, who was added to the IT departmental OU.
-
 <p align="center">
   <img src="images/4-4-john-it.png" width="500" alt="John Smith successfully added to the IT organisational unit">
 </p>
 
-I repeated this process for the remaining employees, ensuring each user account was placed within the correct departmental OU.
+I repeated these steps for the remaining employees, making sure each account was created within the correct departmental OU.
 
 <h2>🔐 Task 3: Creating Security Groups</h2>
 
-Banana requires permissions to be managed across departments rather than assigned to individual employees. To support this, I created departmental security groups within Active Directory.
-
-I navigated to the relevant departmental OU, right-clicked and selected <code>New</code> followed by <code>Group</code>.
-
-I created the appropriate security group for the department, configuring the group type as <code>Security</code> and the group scope as <code>Global</code>.
-
+To make departmental access easier to manage, I created separate security groups for each department rather than managing permissions for individual employees.
+1. Opened <code>Active Directory Users and Computers</code>.
+2. Navigated to the relevant departmental OU.
+3. Right-clicked the OU and selected <code>New</code> followed by <code>Group</code>.
+4. Entered the appropriate group name.
+5. Set the group scope to <code>Global</code>.
+6. Set the group type to <code>Security</code>.
+7. Selected <code>OK</code> to create the group.
 <p align="center">
   <img src="images/4-5-created-security-group.png" width="500" alt="Creating a departmental Active Directory security group">
 </p>
 
-I repeated this process for the remaining departments to establish separate security groups for managing departmental access.
+I repeated this process for the remaining departments, creating separate security groups to organise employees according to their department.
 
 <h2>👥 Task 4: Assigning Users to Security Groups</h2>
 
-Once the security groups had been created, I assigned employees to their corresponding departmental groups.
-
-To do this, I opened the relevant security group, navigated to the <code>Members</code> tab and selected <code>Add</code> to locate and add the appropriate user accounts.
-
+Once the departmental security groups had been created, I assigned each employee to their corresponding group.
+1. Opened the relevant departmental security group.
+2. Navigated to the <code>Members</code> tab.
+3. Selected <code>Add</code> to locate the required user account.
+4. Entered the username and selected <code>Check Names</code>.
+5. Selected <code>OK</code> to add the user to the group.
 For example, I added <code>John Smith</code> to the <code>IT-Department</code> security group.
 
 <p align="center">
   <img src="images/4-6-added.png" width="500" alt="Adding users to their departmental security groups">
 </p>
 
-I repeated this process for the remaining employees, ensuring each user was assigned to the correct departmental security group.
+I repeated these steps for the remaining employees, ensuring everyone was assigned to the correct departmental security group.
 
 <h2>🔍 Task 5: Verifying User Authentication and Group Membership</h2>
 
-To verify that the new user accounts were working correctly, I logged into the Windows 11 client machine using the credentials created for <code>John Smith</code>.
+After creating the accounts and assigning group memberships, I used my Windows 11 client to check that everything was configured correctly.
+1. Started the Windows 11 virtual machine.
+2. Signed in using the credentials created for <code>John Smith</code>.
+3. Confirmed that the domain account authenticated successfully.
+4. Opened Command Prompt and entered the following command to identify the logged-in account:
+<pre><code>whoami</code></pre>
 
-After successfully authenticating with the domain, I opened Command Prompt and used the following command to verify the logged-in account:
-<ul>
-<li><code>whoami</code></li>
-</ul>
-
-The command confirmed that John was successfully logged in using his Active Directory domain account.
+The output confirmed that I was successfully logged in using John's Active Directory domain account.
 
 <p align="center">
   <img src="images/4-7-verify-john.png" width="500" alt="Verifying John Smith's domain account using whoami">
 </p>
-
-I then used the following command to verify his security group membership:
-<ul>
-<li><code>whoami /groups</code></li>
-</ul>
+5. Entered the following command to check the account's security group memberships:
+<pre><code>whoami /groups</code></pre>
 
 The output confirmed that John was a member of the <code>IT-Department</code> security group.
 
@@ -122,23 +130,12 @@ The output confirmed that John was a member of the <code>IT-Department</code> se
   <img src="images/4-8-group-verify.png" width="500" alt="Verifying John Smith's IT departmental security group membership">
 </p>
 
-This confirmed that the user account was authenticating successfully and that the correct departmental security group membership had been applied.
+This confirmed that the account could authenticate against the domain and that the expected security group membership was present.
 
 <h2>🛠️ Skills Learnt</h2>
-<ul>
-<li>Structuring Active Directory environments using Organisational Units.</li>
 
-<li>Creating and managing domain user accounts.</li>
+Through this lab, I gained practical experience creating and managing Active Directory user accounts, organising employees into departmental Organisational Units and configuring Global Security Groups.
 
-<li>Configuring departmental security groups and group membership.</li>
-
-<li>Applying password policies during user onboarding.</li>
-
-<li>Managing users through Active Directory Users and Computers.</li>
-
-<li>Verifying domain authentication and group membership using Windows Command Prompt.</li>
-
-<li>Understanding role-based access control through security group management.</li>
-</ul>
+I also gained experience onboarding domain users, configuring initial password requirements and verifying authentication and group membership using Windows Command Prompt.
 
 
