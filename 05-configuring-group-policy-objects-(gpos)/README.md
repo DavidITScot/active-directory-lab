@@ -67,9 +67,9 @@ This configuration prevents users within the Sales OU from accessing the Control
   <img src="images/5-3-enabled.png" width="800" alt="GPO enabled"> 
 </p>
 
-<h2>Task 4: Applying Group Policy to the Windows 11 Client\</h2>
+<h2>Task 4: Applying Group Policy to the Windows 11 Client</h2>
 
-1. Logged into the Windows 11 client using the Sales department account \<code>Emma Willson\</code>.
+1. Logged into the Windows 11 client using the Sales department account <code>Emma Willson</code>.
 2. Opened Command Prompt.
 3. Entered the following command to force a Group Policy update:
 
