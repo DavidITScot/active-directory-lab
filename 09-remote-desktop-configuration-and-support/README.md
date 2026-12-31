@@ -1,3 +1,5 @@
+<h1 align="center">Section 2: Windows IT Support Labs</h1>
+
 <h1>Lab 09: Remote Desktop Configuration and Support</h1>
 
 <code>Note: Always follow company policies when configuring Remote Desktop. This lab uses a Windows 11 VM to connect to Windows Server 2022, as I did not have enough memory available for another VM. This is for demonstration purposes only.</code>
