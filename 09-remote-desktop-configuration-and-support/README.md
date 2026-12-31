@@ -26,9 +26,9 @@ This lab focuses on enabling Remote Desktop on Windows Server 2022, configuring 
 
 <h2>Task 1: Enabling Remote Desktop</h2>
 
-1. I opened Server Manager and selected Local Server.
-2. I located Remote Desktop next to <code>SCO-DC-01</code> and enabled <code>Allow remote connections to this computer</code>.
-3. I applied the changes.
+1. Opened Server Manager and selected Local Server.
+2. Located Remote Desktop next to <code>SCO-DC-01</code> and enabled <code>Allow remote connections to this computer</code>.
+3. Applied the changes.
 
 <p align="center">
 <img src="images/9-1-enabled.png" width="800" alt="Remote Desktop enabled">
