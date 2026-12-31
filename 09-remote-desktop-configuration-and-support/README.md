@@ -38,7 +38,7 @@ This lab focuses on enabling Remote Desktop on Windows Server 2022, configuring 
 
 1. Opened the Remote Desktop settings and selected <code>Select Users</code>.
 2. Clicked Add and entered John Smith's domain account.
-3. Vverified the account and added him to the Remote Desktop users list.
+3. Verified the account and added him to the Remote Desktop users list.
 
 <p align="center">
 <img src="images/9-2-john.png" width="800" alt="John added to Remote Desktop users">
