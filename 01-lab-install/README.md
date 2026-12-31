@@ -1,3 +1,5 @@
+<h1 align="center">Section 1: Active Directory Labs</h1>
+
 <h1 align="center">Lab 01: Creating an Active Directory Virtual Machine</h1>
 
 <h2>📌 Lab Overview</h2>
