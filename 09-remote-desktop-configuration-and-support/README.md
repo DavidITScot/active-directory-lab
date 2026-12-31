@@ -54,13 +54,7 @@ This lab focuses on enabling Remote Desktop on Windows Server 2022, configuring 
 <img src="images/9-3-firewall-rules.png" width="800" alt="Remote Desktop firewall rules">
 </p>
 
-<h2>Task 4: Finding Server Details</h2>
-
-1. Opened Command Prompt on the server.
-2. Entered <code>hostname</code> to find the server name.
-3. Entered <code>ipconfig</code> to identify the server's IPv4 address.
-
-<h2>Task 5: Configuring Logon Permissions</h2>
+<h2>Task 4: Configuring Logon Permissions</h2>
 
 1. Attempted to connect from Windows 11 using John Smith's domain account, but the connection was unsuccessful.
 2. On the server, I opened Run and entered <code>secpol.msc</code>.
@@ -68,7 +62,7 @@ This lab focuses on enabling Remote Desktop on Windows Server 2022, configuring 
 4. Opened <code>Allow log on through Remote Desktop Services</code> and added <code>Remote Desktop Users</code>.
 5. Applied the changes and attempted the connection again, which was successful.
 
-<h2>Task 6: Verifying the Connection</h2>
+<h2>Task 5: Verifying the Connection</h2>
 
 1. Confirmed that I could access and interact with the Windows Server desktop using John's account.
 2. Disconnected from the Remote Desktop session.
