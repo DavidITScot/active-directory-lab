@@ -42,8 +42,8 @@ In this lab, I will create a shared folder for the Sales department and configur
 1. I right-clicked the <code>Sales</code> folder and opened Properties.
 2. Under the Sharing tab, I selected <code>Advanced Sharing</code> and enabled folder sharing.
 3. I set the share name to <code>Sales</code>.
-4. Under Permissions, I removed the <code>Everyone</code> group and added the existing <code>Sales-Department</code> security group.
-5. I granted the group <code>Read</code> and <code>Change</code> permissions and applied the changes.
+4. Under Permissions, I removed the <code>Everyone</code> group and added the existing <code>Sales-Department</code> security group. <code>Note: Keep Administrators with full control in group - this was added later due to my mistake</code>
+6. I granted the group <code>Read</code> and <code>Change</code> permissions and applied the changes.
 
 <p align="center">
 <img src="images/7-2-permissions.png" width="800" alt="Share Permissions">
